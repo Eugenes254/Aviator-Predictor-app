@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviator Signal Hub</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <p>Aviator Signal Hub</p>
+          <span>Live dashboard</span>
+        </div>
+      </div>
+      <nav class="menu">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#history">History</a>
+        <a href="#stats">Stats</a>
+      </nav>
+      <div class="panel">
+        <p class="panel-title">Session status</p>
+        <strong id="sessionStatus">Connected</strong>
+        <span id="clock">00:00:00</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header card">
+        <div>
+          <p class="eyebrow">Live signal engine</p>
+          <h1 id="signalTitle">WAIT</h1>
+          <p id="signalDescription">Preparing fresh signal data.</p>
+        </div>
+        <div class="signal-ring" id="signalRing">
+          <strong id="confidence">55%</strong>
+          <span>Confidence</span>
+        </div>
+      </header>
+
+      <section class="stats-grid" id="stats">
+        <article class="card metric"><span>Target cashout</span><strong id="cashout">x1.00</strong></article>
+        <article class="card metric"><span>Win rate</span><strong id="winRate">0%</strong></article>
+        <article class="card metric"><span>Last update</span><strong id="lastUpdate">Just now</strong></article>
+        <article class="card metric"><span>Next refresh</span><strong id="refreshCount">60s</strong></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card">
+          <div class="section-head">
+            <h2>Signals</h2>
+            <button class="btn" id="newSignalBtn">Generate</button>
+          </div>
+          <div class="tabs">
+            <button class="tab active" data-type="all">All</button>
+            <button class="tab" data-type="high">High</button>
+            <button class="tab" data-type="medium">Medium</button>
+            <button class="tab" data-type="low">Low</button>
+          </div>
+          <div id="history" class="history"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-head"><h2>Admin update</h2></div>
+          <form id="signalForm" class="form">
+            <label>Type<select id="typeInput"><option>WAIT</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select></label>
+            <label>Confidence<input id="confidenceInput" type="range" min="1" max="99" value="55" /></label>
+            <label>Cashout<input id="cashoutInput" type="text" value="x1.80" /></label>
+            <label>Message<textarea id="messageInput" rows="4">Signal generated from live trend model.</textarea></label>
+            <button class="btn full" type="submit">Publish</button>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
